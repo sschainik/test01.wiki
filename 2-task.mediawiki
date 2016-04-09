@@ -1,0 +1,4 @@
+select p.productid, COUNT(p.productid) as sales_count from Sales p
+join (select distinct(s.customerid) as c_id, (select min(d.datetime) from Sales d where d.customerid = s.customerid) as datetime_sales from Sales s) d on p.customerid = d.c_id
+where p.datetime=d.datetime_sales
+group by p.productid;
